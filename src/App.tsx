@@ -208,7 +208,153 @@ const mapHotspots = [
     zoomOrigin: "18% 27%"
   }
 ];
+const galleryItems = [
+  {
+    title: "Lakefront Deck Views",
+    tag: "Lake life",
+    image: "https://presidentialmountainresort.com/wp-content/uploads/2025/01/GH-PMR-25-1-1400x934.jpg",
+    description: "Porch and lake views for slow mornings, fresh air, and mountain-resort calm."
+  },
+  {
+    title: "Warm Wood Interiors",
+    tag: "Cabin style",
+    image: "https://presidentialmountainresort.com/wp-content/uploads/2025/02/GH-PMR-33-1-1120x1400.jpg",
+    description: "Rustic pine interiors, cozy living spaces, and cabin layouts made for families."
+  },
+  {
+    title: "Rosewood Cottage",
+    tag: "Lakeside",
+    image: "https://presidentialmountainresort.com/wp-content/uploads/2025/02/RosewoodCottage-4.jpg",
+    description: "A spacious cottage option with room to gather and a deck overlooking the lake."
+  },
+  {
+    title: "Oak Premier",
+    tag: "Large groups",
+    image: "https://presidentialmountainresort.com/wp-content/uploads/2025/02/PMR-OakPremiereCabin.jpg",
+    description: "A roomy cabin option for bigger family trips and group stays."
+  },
+  {
+    title: "Cherry Lodge",
+    tag: "Lodge rooms",
+    image: "https://presidentialmountainresort.com/wp-content/uploads/2025/01/PMR-CherryLodge2-1400x934.jpg",
+    description: "Simple, convenient lodge-style stays with kitchenette basics."
+  },
+  {
+    title: "Lake & Bridge Views",
+    tag: "Resort grounds",
+    image: "/images/bridge.JPG",
+    description: "A peaceful bridge by the lake with cabins, open grass, and mountain-resort scenery."
+  },
+  {
+    title: "On-Site Animals",
+    tag: "Family fun",
+    image: "/images/viewing zoo.JPG",
+    description: "A family-friendly viewing zoo area with animals right on the resort grounds."
+  },
+  {
+    title: "Playground Fun",
+    tag: "Family fun",
+    image: "/images/playground.JPG",
+    description: "A kid-friendly outdoor play area for families to enjoy between lake time, cabins, and resort activities."
+  },
+  {
+    title: "Resort Map",
+    tag: "Explore",
+    image: "https://presidentialmountainresort.com/wp-content/uploads/2025/10/PMR-Map-1920.jpg",
+    description: "Use the map to understand where cabins, play areas, the dock, and resort features sit."
+  }
+];
 
+const faqs = [
+  {
+    category: "Cabins",
+    items: [
+      {
+        question: "When is check-in and check-out?",
+        answer: "Check-in is generally 4:30 on weekdays and 6:30 on Sunday. Check-out is 10:30. Check-in times are general and subject to change."
+      },
+      {
+        question: "Are linens provided?",
+        answer: "Yes. Bedroom beds have regular duvets and linens are provided. Children’s cots include a mattress, cotton sheet, and cozy blanket."
+      },
+      {
+        question: "Do you provide towels?",
+        answer: "Yes. Fresh towels are provided daily according to the guest count."
+      },
+      {
+        question: "Do you provide Negel Vasser sets?",
+        answer: "Yes."
+      }
+    ]
+  },
+  {
+    category: "Appliances",
+    items: [
+      {
+        question: "What appliances are provided?",
+        answer: "Every cabin includes a microwave, hot plate, plug-in electric burner, percolator, iron, and ironing board."
+      },
+      {
+        question: "Are the appliances kosher?",
+        answer: "Yes, except built-in appliances that are clearly marked non-kosher, such as built-in microwaves, stoves, or dishwashers. Counters are not kosher."
+      },
+      {
+        question: "Do you provide tissues and garbage bags?",
+        answer: "Yes."
+      },
+      {
+        question: "Do you provide extra tables and chairs?",
+        answer: "Yes. Extra folding tables and folding chairs are provided to accommodate family size."
+      }
+    ]
+  },
+  {
+    category: "On-Site Amenities",
+    items: [
+      {
+        question: "Do you provide paper goods and basic Shabbos necessities?",
+        answer: "No, but items like tablecloths and Havdalah supplies are available for sale in the store."
+      },
+      {
+        question: "Does the cabin have a washing machine?",
+        answer: "No, but there is an on-site coin laundromat with a coin-change and detergent machine."
+      },
+      {
+        question: "Does the shul have seforim?",
+        answer: "Yes. The shul is fully stocked with seforim."
+      },
+      {
+        question: "Is there a fee for the Mikvah?",
+        answer: "Yes. The Mikvah is newly built with showers by the shul. Weekday use is $5 and Erev Shabbos is $10."
+      },
+      {
+        question: "Do you provide cleaning service?",
+        answer: "Cleaning service is not included, but may be available for a service fee and must be scheduled at the Gift Shop."
+      }
+    ]
+  },
+  {
+    category: "Activity Pricing",
+    items: [
+      {
+        question: "How much are boat rentals?",
+        answer: "Boat rentals are 45 minutes, generally from 10:00–6:00. Kayaks are $15, row boats $20, paddle boats $25, duck paddle boats $40, and bumper boats $25 for 15 minutes."
+      },
+      {
+        question: "How much are bike rentals?",
+        answer: "Bike rentals for adults and children are generally 10:00–6:00 and cost $25 for 2 hours."
+      },
+      {
+        question: "How much are Segway rentals?",
+        answer: "Segway rentals are $30 for 30 minutes or $55 for 1 hour."
+      },
+      {
+        question: "How much is grill rental?",
+        answer: "Grill rental is $35 per night."
+      }
+    ]
+  }
+];
 function runDataTests() {
   if (typeof console === "undefined") return;
 
@@ -294,7 +440,79 @@ function CabinCard({ cabin }) {
     </article>
   );
 }
+function PhotoGallery() {
+  return (
+    <section id="gallery" className="mx-auto max-w-7xl px-5 py-14">
+      <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div>
+          <p className="font-semibold uppercase tracking-[.24em] text-emerald-900">Photo Gallery</p>
+          <h2 className="mt-2 text-4xl font-black tracking-tight md:text-5xl">A peek around the resort</h2>
+          <p className="mt-3 max-w-2xl text-stone-600">
+            Browse cabin interiors, lake views, lodge spaces, and the resort map before choosing your stay.
+          </p>
+        </div>
+        <a href="#map">
+          <Button variant="outline">Open Resort Map</Button>
+        </a>
+      </div>
 
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {galleryItems.map((item) => (
+          <article key={item.title} className="group overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-stone-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div className="relative h-72 overflow-hidden">
+              <img src={item.image} alt={item.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent" />
+              <Badge className="absolute left-4 top-4 bg-white/90 text-emerald-950 shadow-sm backdrop-blur">{item.tag}</Badge>
+              <h3 className="absolute bottom-4 left-4 right-4 text-2xl font-black tracking-tight text-white drop-shadow">
+                {item.title}
+              </h3>
+            </div>
+            <div className="p-5">
+              <p className="text-sm leading-6 text-stone-600">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FAQSection() {
+  return (
+    <section id="faq" className="mx-auto max-w-7xl px-5 py-14">
+      <div className="mb-8 max-w-3xl">
+        <p className="font-semibold uppercase tracking-[.24em] text-emerald-900">Guest FAQ</p>
+        <h2 className="mt-2 text-4xl font-black tracking-tight md:text-5xl">Good things to know before you book</h2>
+        <p className="mt-3 text-stone-600">
+          Quick answers about cabin basics, appliances, on-site amenities, and activity pricing.
+        </p>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        {faqs.map((group) => (
+          <div key={group.category} className="rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-stone-200">
+            <h3 className="mb-4 text-2xl font-black tracking-tight text-emerald-950">{group.category}</h3>
+            <div className="space-y-3">
+              {group.items.map((item) => (
+                <details key={item.question} className="group rounded-2xl bg-[#f6f1e8] p-4 ring-1 ring-stone-200">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-stone-950">
+                    {item.question}
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-emerald-900 transition group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-stone-600">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p className="mt-5 text-xs leading-5 text-stone-500">
+        Pricing, hours, and availability may change. Confirm final details with PMR when booking.
+      </p>
+    </section>
+  );
+}
 function InteractiveMap({ selectedSpot, onSelectSpot }) {
   const selectedCabin = cabins.find((cabin) => cabin.name === selectedSpot.cabinName) || cabins[0];
 
@@ -429,8 +647,10 @@ export default function PMRCabinsRedesign() {
           </div>
           <nav className="hidden items-center gap-7 text-sm font-medium text-stone-700 md:flex">
             <a href="#cabins" className="hover:text-emerald-900">Cabins</a>
-            <a href="#amenities" className="hover:text-emerald-900">Amenities</a>
-            <a href="#map" className="hover:text-emerald-900">Resort map</a>
+<a href="#amenities" className="hover:text-emerald-900">Amenities</a>
+<a href="#gallery" className="hover:text-emerald-900">Gallery</a>
+<a href="#map" className="hover:text-emerald-900">Resort map</a>
+<a href="#faq" className="hover:text-emerald-900">FAQ</a>
           </nav>
           <a href="https://book.presidentialmountainresort.com" target="_blank" rel="noreferrer" className="hidden sm:block"><Button variant="dark">Book Now</Button></a>
         </div>
@@ -513,7 +733,9 @@ export default function PMRCabinsRedesign() {
             </div>
           )}
         </section>
+        <PhotoGallery />
 
+<FAQSection />
         <section id="map" className="mx-auto max-w-7xl px-5 py-14">
           <div className="overflow-hidden rounded-[2.5rem] bg-emerald-950 text-white">
             <InteractiveMap selectedSpot={selectedSpot} onSelectSpot={setSelectedSpot} />
